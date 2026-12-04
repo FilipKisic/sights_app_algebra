@@ -13,7 +13,6 @@ class PlaceRepositoryImpl implements PlaceRepository {
   @override
   Future<Result<List<Place>>> getAll() async {
     final favorites = _databaseManager.getAllFavorites();
-    print("Is empty: ${favorites.isEmpty}");
     try {
       final places = await _apiClient.getAll();
       places.forEach((place) => place.isFavorite = favorites.contains(place));
@@ -24,14 +23,11 @@ class PlaceRepositoryImpl implements PlaceRepository {
   }
 
   @override
-  void removeFromFavorites(Place place) {
-    print('Removed as favorite: ${place.title}');
-    _databaseManager.removeFromFavorites(place);
-  }
+  void removeFromFavorites(Place place) => _databaseManager.removeFromFavorites(place);
 
   @override
-  void setAsFavorite(Place place) {
-    print('Set as favorite: ${place.title}');
-    _databaseManager.setAsFavorite(place);
-  }
+  void setAsFavorite(Place place) => _databaseManager.setAsFavorite(place);
+
+  @override
+  List<Place> getFavorites() => _databaseManager.getAllFavorites();
 }

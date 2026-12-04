@@ -68,7 +68,7 @@ class PlaceCard extends ConsumerWidget {
 
   void toggleFavorite(Place place, WidgetRef ref) {
     place.isFavorite
-        ? ref.read(placeListControllerProvider.notifier).removeFromFavorites(place)
-        : ref.read(placeListControllerProvider.notifier).setAsFavorite(place);
+        ? ref.read(favoriteListControllerProvider.notifier).removeFromFavorites(place)
+        : ref.read(favoriteListControllerProvider.notifier).setAsFavorite(place);
   }
 }

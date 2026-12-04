@@ -28,7 +28,11 @@ class PlaceListController extends Notifier<PlaceListState> {
     }
   }
 
-  void setAsFavorite(Place place) => placeRepository.setAsFavorite(place);
-
-  void removeFromFavorites(Place place) => placeRepository.removeFromFavorites(place);
+  void updateWithValue(Place place) {
+    if (state is LoadedState) {
+      final placeList = (state as LoadedState).places;
+      placeList.firstWhere((it) => it.id == place.id).isFavorite = place.isFavorite;
+      state = LoadedState(placeList);
+    }
+  }
 }

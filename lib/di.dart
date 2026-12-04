@@ -10,6 +10,8 @@ import 'package:sights_app/domain/repository/auth_repository.dart';
 import 'package:sights_app/domain/repository/place_repository.dart';
 import 'package:sights_app/presentation/authentication/sign_in/controller/sign_in_controller.dart';
 import 'package:sights_app/presentation/authentication/sign_in/controller/state/sign_in_state.dart';
+import 'package:sights_app/presentation/places/favorites/controller/favorite_list_controller.dart';
+import 'package:sights_app/presentation/places/favorites/controller/state/favorite_list_state.dart';
 import 'package:sights_app/presentation/places/place_list/controller/state/place_list_state.dart';
 
 import 'presentation/places/place_list/controller/place_list_controller.dart';
@@ -42,4 +44,8 @@ final signInControllerProvider = NotifierProvider<SignInController, SignInState>
 
 final placeListControllerProvider = NotifierProvider<PlaceListController, PlaceListState>(
   () => PlaceListController(),
+);
+
+final favoriteListControllerProvider = NotifierProvider<FavoriteListController, FavoriteListState>(
+  () => FavoriteListController(),
 );
