@@ -10,7 +10,7 @@ class SignInController extends Notifier<SignInState> {
 
   @override
   SignInState build() {
-    _authRepository = ref.watch(authRepositoryProvider);
+    _authRepository = ref.read(authRepositoryProvider);
     return InitialState();
   }
 

@@ -1,13 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sights_app/di.dart';
 import 'package:sights_app/domain/model/place.dart';
 import 'package:sights_app/presentation/places/list/widget/rating_stars.dart';
 import 'package:sights_app/presentation/style/app_colors.dart';
 import 'package:sights_app/presentation/style/text_styles.dart';
 
-class PlaceCard extends StatelessWidget {
+class PlaceCard extends ConsumerStatefulWidget {
   final Place place;
 
   const PlaceCard({super.key, required this.place});
+
+  @override
+  ConsumerState<PlaceCard> createState() => _PlaceCardState();
+}
+
+class _PlaceCardState extends ConsumerState<PlaceCard> {
+  bool isFavorite = false;
+
+  @override
+  void initState() {
+    super.initState();
+    isFavorite = widget.place.isFavorite;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +40,7 @@ class PlaceCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.network(place.imageUrl, width: 140, height: 100, fit: .cover),
+            child: Image.network(widget.place.imageUrl, width: 140, height: 100, fit: .cover),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -33,15 +48,23 @@ class PlaceCard extends StatelessWidget {
               mainAxisAlignment: .start,
               crossAxisAlignment: .start,
               children: [
-                Text(place.title, style: AppTextStyles.cardTitle, overflow: .ellipsis),
-                Text(place.address, style: AppTextStyles.cardSubtitle, overflow: .ellipsis),
-                Text('${place.lat}, ${place.lng}', style: AppTextStyles.cardText),
+                Text(widget.place.title, style: AppTextStyles.cardTitle, overflow: .ellipsis),
+                Text(widget.place.address, style: AppTextStyles.cardSubtitle, overflow: .ellipsis),
+                Text('${widget.place.lat}, ${widget.place.lng}', style: AppTextStyles.cardText),
                 Spacer(),
-                RatingStars(rating: place.rating)
+                RatingStars(rating: widget.place.rating),
               ],
             ),
           ),
-          Icon(Icons.favorite_rounded, color: Colors.white),
+          IconButton(
+            icon: Icon(widget.place.isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded, color: Colors.white),
+            onPressed: () {
+              setState(() => isFavorite = !isFavorite);
+              widget.place.isFavorite
+                ? ref.read(favoriteListControllerProvider.notifier).removeFavorite(widget.place)
+                : ref.read(favoriteListControllerProvider.notifier).setAsFavorite(widget.place);
+            },
+          ),
         ],
       ),
     );

@@ -13,6 +13,9 @@ class Place {
   final int rating;
   final String imageUrl;
 
+  @JsonKey(includeFromJson: false)
+  bool isFavorite;
+
   Place(
     this.id,
     this.title,
@@ -21,8 +24,9 @@ class Place {
     this.lat,
     this.lng,
     this.rating,
-    this.imageUrl,
-  );
+    this.imageUrl, {
+    this.isFavorite = false,
+  });
 
   factory Place.fromJson(Map<String, dynamic> json) => _$PlaceFromJson(json);
 
