@@ -28,4 +28,13 @@ class PlaceListController extends Notifier<PlaceListState> {
         state = ErrorState(result.error.toString());
      }
   }
+
+  void updateWithValue(Place place) {
+    if (state is SuccessState) {
+      final listState = (state as SuccessState).placeList;
+      final indexToUpdate = listState.indexWhere((p) => p.id == place.id);
+      listState[indexToUpdate] = place;
+      state = SuccessState(listState);
+    }
+  }
 }

@@ -19,7 +19,17 @@ class FavoriteListController extends Notifier<FavoriteListState> {
     state = places.isEmpty ? EmptyState() : FilledState(places);
   }
 
-  void setAsFavorite(Place place) => _placeRepository.setFavorite(place);
+  void setAsFavorite(Place place) {
+    _placeRepository.setFavorite(place);
+    getAllFavorites();
+    place.isFavorite = true;
+    ref.read(placeListControllerProvider.notifier).updateWithValue(place);
+  }
 
-  void removeFavorite(Place place) => _placeRepository.removeFavorite(place);
+  void removeFavorite(Place place) {
+    _placeRepository.removeFavorite(place);
+    getAllFavorites();
+    place.isFavorite = false;
+    ref.read(placeListControllerProvider.notifier).updateWithValue(place);
+  }
 }

@@ -57,7 +57,7 @@ class _PlaceCardState extends ConsumerState<PlaceCard> {
             ),
           ),
           IconButton(
-            icon: Icon(widget.place.isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded, color: Colors.white),
+            icon: Icon(isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded, color: Colors.white),
             onPressed: () {
               setState(() => isFavorite = !isFavorite);
               widget.place.isFavorite

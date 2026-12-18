@@ -13,7 +13,7 @@ import 'package:sights_app/presentation/favorite/controller/state/favorite_list_
 import 'package:sights_app/presentation/places/list/controller/place_list_controller.dart';
 import 'package:sights_app/presentation/places/list/controller/state/place_list_state.dart';
 
-import 'data/client/hive_database_manager.dart';
+import 'data/client/db/hive_database_manager.dart';
 
 final dioProvider = Provider<Dio>((ref) => Dio());
 

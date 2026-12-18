@@ -1,4 +1,4 @@
-import 'package:sights_app/data/client/hive_database_manager.dart';
+import 'package:sights_app/data/client/db/hive_database_manager.dart';
 import 'package:sights_app/data/client/places_http_client.dart';
 import 'package:sights_app/domain/model/place.dart';
 import 'package:sights_app/domain/model/result.dart';
